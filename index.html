@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Bookstore</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin:0;
+  padding:0;
+  text-align:center;
+  background:#f9f9f9;
+}
+
+/* Navbar */
+nav {
+  background:#333;
+  color:#fff;
+  padding:10px 20px;
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  flex-wrap:wrap;
+}
+nav a {
+  color:#fff;
+  margin:0 10px;
+  text-decoration:none;
+  cursor:pointer;
+}
+nav a:hover { text-decoration: underline; }
+
+/* Sections */
+section { display:none; padding:40px 20px; }
+#home { display:block; }
+img { width:100%; max-width:500px; height:auto; }
+button {
+  padding:10px 20px;
+  margin-top:10px;
+  background:#333;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+}
+button:hover { background:#555; }
+
+/* Books */
+.books { display:flex; flex-wrap: wrap; justify-content:center; gap:20px; }
+.book {
+  border:1px solid #ccc;
+  padding:10px;
+  width:200px;
+  cursor:pointer;
+  text-align:center;
+}
+.book img { width:100%; height:auto; }
+.book p { margin-top:5px; }
+
+/* Contact form */
+/* Contact form */
+.contact {
+  border:1px solid #ccc;
+  padding:20px;
+  max-width:300px;  /* smaller width */
+  margin:20px auto;
+  border-radius:8px;
+  background:#fff;
+  box-sizing:border-box;
+  text-align:left;
+}
+.contact input, .contact textarea, .contact button {
+  width:100%;
+  padding:8px;
+  margin:5px 0;
+  box-sizing:border-box;
+}
+
+/* Footer */
+footer { background:#333; color:#fff; padding:15px; }
+
+/* Mobile Responsive */
+@media(max-width:768px){
+  nav { flex-direction: column; text-align:center; }
+  nav a { margin:5px; display:inline-block; }
+  .book { width:90%; }
+  img { max-width:90%; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div>BookStore</div>
+  <div>
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('books')">Books</a>
+    <a onclick="showSection('contact')">Contact</a>
+  </div>
+</nav>
+
+<section id="home">
+  <h1>Welcome to Our Bookstore</h1>
+  <img src="https://media.licdn.com/dms/image/v2/D4D12AQHS4Q7jR6ILzA/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1700560733790?e=2147483647&v=beta&t=AGUNjBorRm_l-wqBAY8nWa8sV7TCwGfAECDXBupahh0" alt="Hero Banner">
+  <br>
+  <button onclick="showSection('books')">Shop Now</button>
+</section>
+
+<section id="books">
+  <div class="books">
+    <div class="book" onclick="alert('You clicked Book 1')">
+      <img src="https://media.istockphoto.com/id/2060984408/photo/stack-of-colorful-books-education-background-back-to-school-book-hardback-colorful-books-on.jpg?s=612x612&w=0&k=20&c=S-a-AjcVaONddGxfcfbNckme8H7ujSllz-MjgmcKrVQ=" alt="Book 1">
+      <p>Book 1</p>
+    </div>
+    <div class="book" onclick="alert('You clicked Book 2')">
+      <img src="https://media.istockphoto.com/id/944631208/photo/education-concept-with-book-in-library.jpg?s=612x612&w=0&k=20&c=uJF-uOU5MRR-iwXqJEPAdXeaH-VJ-nqt6TdKUpEdEkk=" alt="Book 2">
+      <p>Book 2</p>
+    </div>
+    <div class="book" onclick="alert('You clicked Book 3')">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnMGCvUHVwVvVqH7LXN2KLHG5dmP0HtMVGCQ&s" alt="Book 3">
+      <p>Book 3</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact Us</h2>
+  <form onsubmit="return validateForm()">
+    <input type="text" id="name" placeholder="Name" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <textarea id="message" placeholder="Message" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+</section>
+
+<footer>
+  <p>Follow us: Facebook | Twitter | Instagram</p>
+</footer>
+
+<script>
+function showSection(id){
+  const sections = document.querySelectorAll('section');
+  sections.forEach(s => s.style.display='none');
+  document.getElementById(id).style.display='block';
+}
+
+function validateForm(){
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  if(name==="" || email===""){
+    alert("Please fill all fields");
+    return false;
+  }
+  alert("Message sent!");
+  return true;
+}
+</script>
+
+</body>
+</html>
